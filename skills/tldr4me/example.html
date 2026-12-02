@@ -1,0 +1,300 @@
+<title>Lab 5 Robot Framework</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study guide
+   IDEA a two-part lab workbook: blue "understand" pages, orange "do" pages
+   PICTURE the diagrams: run cycle, three layers, roadmap, price calc, coupon flow
+   COLOUR white ground; Part 1 blue field, Part 2 orange field; green/red for pass/fail
+   TYPE Archivo wide 800 + Inter, JetBrains Mono for code
+   LAYOUT hero across top; each part a full-width colour band; text beside diagram on laptop, stacked on phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14161a,#e9ebef);--muted:light-dark(#5b6270,#a3a9b5);
+--p1:light-dark(#e6efff,#0f1b2e);--p1i:light-dark(#1f5fd1,#7aa7ff);
+--p2:light-dark(#fff0e3,#2a1a0e);--p2i:light-dark(#d0581a,#ff9a5c);
+--card:light-dark(#ffffff,#171a20);--line:light-dark(#d5d9e0,#353a44);
+--good:light-dark(#1d8a4a,#4fd18a);--bad:light-dark(#c8333a,#ff7077);--warn:light-dark(#c98a00,#f2c14e);--c3:light-dark(#11896b,#45d0a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:20px;margin:0 0 8px}
+p{margin:0 0 10px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+code{background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0 0;overflow-x:auto;white-space:pre}
+.hero{border-bottom:1px solid var(--line)}
+.hero p{font-size:18px;max-width:62ch;margin-top:12px}
+.p1{background:var(--p1)}.p2{background:var(--p2)}
+.part{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.tag{font-weight:600;font-size:14px;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.p1 .tag{background:var(--p1i)}.p2 .tag{background:var(--p2i)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(18px,3vw,40px);align-items:start;padding-block:22px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.sec.one{grid-template-columns:minmax(0,1fr)}
+.tldr{border-left:4px solid;padding:6px 12px;margin:0 0 12px;font-weight:600;background:var(--card);border-radius:0 8px 8px 0}
+.p1 .tldr{border-color:var(--p1i)}.p2 .tldr{border-color:var(--p2i)}
+ul{margin:0;padding-left:20px}li{margin:3px 0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+svg text{font-family:Inter,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{display:flex;gap:8px;align-items:baseline}
+.num{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;color:var(--p2i)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--p2i);flex:none}
+.check input:checked+span{opacity:.5;text-decoration:line-through}
+.warnline{color:var(--ink);font-weight:600}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+
+<header class="band hero"><div class="wrap">
+<h1>Lab 5: Functional testing with Robot Framework</h1>
+<p><strong>TL;DR:</strong> you write automated browser tests for a checkout page, check it against the requirements (<code>SRS.pdf</code>), and write up the 2 bugs hidden in it.</p>
+</div></header>
+
+<!-- ================= PART 1 ================= -->
+<section class="band p1"><div class="wrap">
+<div class="part"><span class="tag">Part 1</span><h2>Understand it</h2></div>
+
+<div class="sec">
+<div>
+<h3>What Robot Framework is</h3>
+<p class="tldr">A Python tool where tests are written as readable steps called keywords.</p>
+<ul>
+<li><strong>Keywords:</strong> steps like <code>Submit Order</code></li>
+<li><strong>Browser library:</strong> drives a real Chromium browser (<code>Click</code>, <code>Fill Text</code>, <code>Get Text</code>)</li>
+<li><strong>Reports:</strong> each run writes <code>log.html</code> and <code>report.html</code></li>
+</ul>
+<h3 style="margin-top:16px">Syntax in 3 rules</h3>
+<ul>
+<li>2+ spaces between a keyword and its arguments</li>
+<li>Indent test steps by 4 spaces</li>
+<li><code>...</code> continues the line above</li>
+</ul>
+</div>
+<div class="scroll"><table>
+<tr><th>Piece</th><th>Meaning</th></tr>
+<tr><td><code>.robot</code></td><td>Test suite file</td></tr>
+<tr><td><code>.resource</code></td><td>Shared keywords and variables</td></tr>
+<tr><td><code>*** Settings ***</code></td><td>Imports, setup and teardown</td></tr>
+<tr><td><code>*** Variables ***</code></td><td>Named values, <code>${NAME}</code></td></tr>
+<tr><td><code>*** Test Cases ***</code></td><td>The tests</td></tr>
+<tr><td><code>*** Keywords ***</code></td><td>Your own keywords</td></tr>
+<tr><td><code>[Arguments]</code></td><td>A keyword's inputs</td></tr>
+<tr><td><code>[Tags]</code></td><td>Labels to run a subset</td></tr>
+<tr><td><code>[Template]</code></td><td>One keyword, many data rows</td></tr>
+</table></div>
+</div>
+
+<div class="sec">
+<div>
+<h3>How a run works</h3>
+<p class="tldr">Browser opens once, the page reloads before every test, reports come out at the end.</p>
+<p>A failed check stops only that test. The other tests still run.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 760 540" role="img" aria-label="Robot Framework run cycle">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<g fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M380 76V120" marker-end="url(#ar)"/><path d="M380 176V204" marker-end="url(#ar)"/><path d="M380 260V288" marker-end="url(#ar)"/><path d="M380 344V392" marker-end="url(#ar)"/><path d="M380 448V476" marker-end="url(#ar)"/><path d="M580 316H604V148H580" marker-end="url(#ar)"/></g>
+<rect x="124" y="96" width="512" height="266" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+<text x="140" y="114" font-size="13" fill="var(--muted)">For every test</text>
+<text x="614" y="236" font-size="13" fill="var(--muted)">next</text>
+<g font-size="15"><rect x="180" y="20" width="400" height="56" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="200" y="44" font-weight="600" fill="var(--ink)">Suite Setup (once)</text><text x="200" y="64" font-size="13" fill="var(--muted)">Open Checkout Application</text>
+<rect x="180" y="120" width="400" height="56" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="200" y="144" font-weight="600" fill="var(--ink)">Test Setup</text><text x="200" y="164" font-size="13" fill="var(--muted)">Reset Portal State: reload the page</text>
+<rect x="180" y="204" width="400" height="56" rx="8" fill="var(--p1)" stroke="var(--p1i)" stroke-width="2"/><text x="200" y="228" font-weight="600" fill="var(--ink)">Your test steps</text><text x="200" y="248" font-size="13" fill="var(--ink)">Select Course, Set Seat Quantity, Verify...</text>
+<rect x="180" y="288" width="400" height="56" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="200" y="312" font-weight="600" fill="var(--ink)">PASS or FAIL</text><text x="200" y="332" font-size="13" fill="var(--muted)">A failure stops this test only</text>
+<rect x="180" y="392" width="400" height="56" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="200" y="416" font-weight="600" fill="var(--ink)">Suite Teardown (once)</text><text x="200" y="436" font-size="13" fill="var(--muted)">Close Checkout Application</text>
+<rect x="180" y="476" width="400" height="56" rx="8" fill="color-mix(in srgb,var(--good) 14%,transparent)" stroke="var(--good)" stroke-width="2"/><text x="200" y="500" font-weight="600" fill="var(--ink)">results/log.html + report.html</text><text x="200" y="520" font-size="13" fill="var(--ink)">Every step, timings, failure screenshots</text></g>
+</svg></div>
+</div>
+
+<div class="sec">
+<div>
+<h3>Why we use it</h3>
+<p class="tldr">It tests whole user flows in a real browser, not single methods.</p>
+<div class="scroll"><table>
+<tr><th>Unit tests (JUnit)</th><th>Robot Framework</th></tr>
+<tr><td>One method</td><td>A full user flow</td></tr>
+<tr><td>Needs source code</td><td>Needs only the app + SRS</td></tr>
+<tr><td>Code</td><td>Readable keywords</td></tr>
+</table></div>
+<p style="margin-top:12px"><strong>Golden rule:</strong> no raw <code>id=...</code> selectors in test files. If the page changes, you fix one line in the locators file.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 760 470" role="img" aria-label="Three project layers">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<rect x="60" y="14" width="640" height="282" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+<text x="76" y="36" font-size="13" fill="var(--muted)">The 3 files you edit</text>
+<g fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M380 112V136" marker-end="url(#ar2)"/><path d="M380 196V220" marker-end="url(#ar2)"/><path d="M380 280V316" marker-end="url(#ar2)"/><path d="M380 376V396" marker-end="url(#ar2)"/></g>
+<g font-size="15">
+<rect x="84" y="52" width="592" height="60" rx="8" fill="var(--p1)" stroke="var(--p1i)" stroke-width="2"/><text x="104" y="77" font-weight="600" fill="var(--ink)">Tests: WHAT the user does</text><text x="656" y="77" text-anchor="end" font-size="13" fill="var(--muted)">tests/*.robot</text><text x="104" y="99" font-size="13" font-family="JetBrains Mono,monospace" style="white-space:pre" fill="var(--ink)">Set Seat Quantity    2</text>
+<rect x="84" y="136" width="592" height="60" rx="8" fill="var(--p2)" stroke="var(--p2i)" stroke-width="2"/><text x="104" y="161" font-weight="600" fill="var(--ink)">Keywords: HOW it is done</text><text x="656" y="161" text-anchor="end" font-size="13" fill="var(--muted)">checkout_keywords.resource</text><text x="104" y="183" font-size="13" font-family="JetBrains Mono,monospace" style="white-space:pre" fill="var(--ink)">Fill Text    ${INPUT_QUANTITY}    ${quantity}</text>
+<rect x="84" y="220" width="592" height="60" rx="8" fill="color-mix(in srgb,var(--c3) 14%,transparent)" stroke="var(--c3)" stroke-width="2"/><text x="104" y="245" font-weight="600" fill="var(--ink)">Locators: WHERE it is on the page</text><text x="656" y="245" text-anchor="end" font-size="13" fill="var(--muted)">locators.resource</text><text x="104" y="267" font-size="13" font-family="JetBrains Mono,monospace" style="white-space:pre" fill="var(--ink)">${INPUT_QUANTITY}    id=quantityInput</text>
+<rect x="84" y="316" width="592" height="60" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="104" y="341" font-weight="600" fill="var(--ink)">Browser library</text><text x="104" y="363" font-size="13" fill="var(--muted)">Playwright + Chromium do the clicking and reading</text>
+<rect x="84" y="396" width="592" height="60" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="104" y="421" font-weight="600" fill="var(--ink)">checkout_portal.html</text><text x="104" y="443" font-size="13" fill="var(--muted)">The app under test</text></g>
+</svg></div>
+</div>
+</div></section>
+
+<!-- ================= PART 2 ================= -->
+<section class="band p2"><div class="wrap">
+<div class="part"><span class="tag">Part 2</span><h2>Do it</h2></div>
+
+<div class="sec one">
+<div>
+<p class="tldr">7 tasks. Do them in order, and run your tests after each one.</p>
+<div class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="Task roadmap">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<g font-size="14" font-weight="600" text-anchor="middle" fill="var(--ink)">
+<rect x="24" y="14" width="148" height="34" rx="8" fill="var(--p2)"/><text x="98" y="36">Follow the guide</text>
+<rect x="204" y="14" width="148" height="34" rx="8" fill="var(--p2)"/><text x="278" y="36">Build pieces</text>
+<rect x="384" y="14" width="148" height="34" rx="8" fill="var(--p2)"/><text x="458" y="36">Write suites</text>
+<rect x="564" y="14" width="148" height="34" rx="8" fill="var(--p2)"/><text x="638" y="36">Hunt bugs</text></g>
+<g fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M98 136V168" marker-end="url(#ar3)"/><path d="M172 204H188V100H204" marker-end="url(#ar3)"/><path d="M278 136V168" marker-end="url(#ar3)"/><path d="M352 100H384" marker-end="url(#ar3)"/><path d="M352 204H384" marker-end="url(#ar3)"/><path d="M532 100H548V140H564" marker-end="url(#ar3)"/><path d="M532 204H548V164H564" marker-end="url(#ar3)"/></g>
+<g font-size="13" fill="var(--ink)">
+<rect x="24" y="64" width="148" height="72" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="40" y="88" font-weight="600" font-size="15">Task 1</text><text x="40" y="108">Setup + smoke run</text>
+<rect x="24" y="168" width="148" height="72" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="40" y="192" font-weight="600" font-size="15">Task 2</text><text x="40" y="212">2 first tests</text>
+<rect x="204" y="64" width="148" height="72" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="220" y="88" font-weight="600" font-size="15">Task 3</text><text x="220" y="108">4 locators</text>
+<rect x="204" y="168" width="148" height="72" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="220" y="192" font-weight="600" font-size="15">Task 4</text><text x="220" y="212">3 coupon keywords</text>
+<rect x="384" y="64" width="148" height="72" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="400" y="88" font-weight="600" font-size="15">Task 5</text><text x="400" y="108">3 seat edge cases</text>
+<rect x="384" y="168" width="148" height="72" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="400" y="192" font-weight="600" font-size="15">Task 6</text><text x="400" y="212">6 coupon rows</text>
+<rect x="564" y="116" width="148" height="72" rx="8" fill="var(--p2)" stroke="var(--p2i)" stroke-width="2"/><text x="580" y="140" font-weight="600" font-size="15">Task 7</text><text x="580" y="160">Write up 2 bugs</text></g>
+<text x="24" y="280" font-size="13" fill="var(--muted)">Some tests should fail. Those failures are the bugs for Task 7.</text>
+</svg></div>
+</div>
+</div>
+
+<div class="sec">
+<div>
+<h3>The rules (from SRS.pdf)</h3>
+<p class="tldr">Expected values come from the SRS, never from the screen.</p>
+<ul>
+<li><strong>Prices:</strong> Software Testing 300, Advanced Automation 450 ILS per seat</li>
+<li><strong>Seats:</strong> 1 to 10. At 0 or below the totals show 0 and the order is blocked. Above 10: "Maximum 10 seats per booking."</li>
+<li><strong>Coupons:</strong> <code>BRAUDE10</code> 10%, <code>BRAUDE20</code> 20%, spaces trimmed. Anything else gives "Invalid coupon code".</li>
+<li><strong>Format:</strong> <code>600 ILS</code>, but VAT and Total use 2 decimals: <code>108.00 ILS</code></li>
+</ul>
+</div>
+<div class="fig"><svg viewBox="0 0 760 330" role="img" aria-label="Price calculation example">
+<defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<text x="24" y="28" font-size="16" font-weight="600" fill="var(--ink)">1 seat Software Testing + BRAUDE10 = 318.60 ILS</text>
+<g fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M232 90H264" marker-end="url(#ar4)"/><path d="M472 90H504" marker-end="url(#ar4)"/><path d="M608 126V158H128V190" marker-end="url(#ar4)"/><path d="M232 226H264" marker-end="url(#ar4)"/></g>
+<g font-size="14" fill="var(--ink)">
+<rect x="24" y="54" width="208" height="72" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="40" y="78" font-weight="600" font-size="15">Subtotal</text><text x="40" y="98" fill="var(--muted)">Price × Seats</text><text x="40" y="116">300 × 1 = 300</text>
+<rect x="264" y="54" width="208" height="72" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="280" y="78" font-weight="600" font-size="15">Discount</text><text x="280" y="98" fill="var(--muted)">Subtotal × coupon %</text><text x="280" y="116">300 × 10% = 30</text>
+<rect x="504" y="54" width="208" height="72" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="520" y="78" font-weight="600" font-size="15">Taxable</text><text x="520" y="98" fill="var(--muted)">Subtotal − Discount</text><text x="520" y="116">300 − 30 = 270</text>
+<rect x="24" y="190" width="208" height="72" rx="8" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width="2"/><text x="40" y="214" font-weight="600" font-size="15">VAT 18%</text><text x="40" y="234" fill="var(--muted)">Taxable × 0.18</text><text x="40" y="252">270 × 0.18 = 48.60</text>
+<rect x="264" y="190" width="208" height="72" rx="8" fill="var(--p1)" stroke="var(--p1i)" stroke-width="2"/><text x="280" y="214" font-weight="600" font-size="15">Total</text><text x="280" y="234" fill="var(--muted)">Taxable + VAT</text><text x="280" y="252">270 + 48.60 = 318.60</text></g>
+<circle cx="30" cy="300" r="5" fill="var(--warn)"/><text x="44" y="305" font-size="14" fill="var(--ink)">VAT must use 270, never 300. Check what the page does (DEF-01).</text>
+</svg></div>
+</div>
+
+<div class="sec one"><div>
+<h3>The tasks</h3>
+<div class="cards">
+<div class="card"><h3><span class="num">1</span>Setup + smoke</h3><p>Install (see below), run <code>smoke_tests.robot</code>. The baseline test must pass.</p></div>
+<div class="card"><h3><span class="num">2</span>First tests</h3><p>Follow lab PDF parts 2 to 4. Result: <code>my_first_test.robot</code> with 2 passing tests.</p></div>
+<div class="card"><h3><span class="num">3</span>4 locators</h3><p>In <code>locators.resource</code>:</p><pre>${MSG_COUPON_SUCCESS}      id=couponStatusSuccess
+${MSG_COUPON_ERROR}        id=couponStatusError
+${SPINNER_COUPON}          id=couponSpinner
+${MSG_QUANTITY_BOUNDARY}   id=quantityBoundaryError</pre></div>
+<div class="card"><h3><span class="num">5</span>Seat edge cases</h3><p>New <code>validation_tests.robot</code>: test <code>0</code>, <code>10</code>, <code>11</code> seats against SRS 5.2. Blocked means <code>${SEC_CONFIRMATION}</code> stays hidden.</p></div>
+<div class="card"><h3><span class="num">7</span>Bug report</h3><p>Fill <code>docs/BUG_REPORT.md</code>:</p><ul><li><strong>DEF-01:</strong> VAT with a coupon</li><li><strong>DEF-02:</strong> does 11 seats still order?</li></ul><p class="warnline" style="margin-top:8px">Don't change expected values to make tests pass.</p></div>
+</div>
+</div></div>
+
+<div class="sec">
+<div>
+<h3><span class="num">4</span> 3 coupon keywords</h3>
+<p class="tldr">Wait for the spinner to disappear before checking.</p>
+<pre>Wait For Elements State    ${SPINNER_COUPON}    hidden</pre>
+<h3 style="margin-top:18px"><span class="num">6</span> Coupon matrix</h3>
+<p>New <code>data_driven_tests.robot</code>. Each row is one run. You write <code>Coupon Should Be</code> yourself.</p>
+<pre>Coupon Matrix
+    [Template]    Coupon Should Be
+    BRAUDE10                    accepted
+    BRAUDE20                    accepted
+    ${SPACE}BRAUDE10${SPACE}    accepted
+    braude10                    rejected
+    !@#$%                       rejected
+    INVALID_CODE                rejected</pre>
+</div>
+<div class="fig"><svg viewBox="0 0 760 412" role="img" aria-label="Coupon keyword flow">
+<defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<rect x="28" y="14" width="696" height="162" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+<text x="44" y="40" font-size="15" font-weight="600" fill="var(--ink)">Apply Discount Coupon And Wait For Resolution</text>
+<g fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M192 104H216" marker-end="url(#ar5)"/><path d="M364 104H388" marker-end="url(#ar5)"/><path d="M536 104H560" marker-end="url(#ar5)"/><path d="M634 144V236H460" marker-end="url(#ar5)"/><path d="M380 268V284H224V300" marker-end="url(#ar5)"/><path d="M380 268V284H536V300" marker-end="url(#ar5)"/></g>
+<g font-size="14" fill="var(--ink)">
+<rect x="44" y="64" width="148" height="80" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="60" y="92" font-weight="600" font-size="15">Fill Text</text><text x="60" y="114">the code</text>
+<rect x="216" y="64" width="148" height="80" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="232" y="92" font-weight="600" font-size="15">Click</text><text x="232" y="114">Apply</text>
+<rect x="388" y="64" width="148" height="80" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="404" y="92" font-weight="600" font-size="15">Spinner</text><text x="404" y="114">~400 ms</text>
+<rect x="560" y="64" width="148" height="80" rx="8" fill="var(--p2)" stroke="var(--p2i)" stroke-width="2"/><text x="576" y="92" font-weight="600" font-size="15">Wait until</text><text x="576" y="114">spinner hidden</text>
+<polygon points="300,236 380,204 460,236 380,268" fill="var(--card)" stroke="var(--muted)"/><text x="380" y="241" text-anchor="middle">Valid?</text>
+<text x="300" y="278" text-anchor="middle" font-size="13" fill="var(--muted)">yes</text><text x="460" y="278" text-anchor="middle" font-size="13" fill="var(--muted)">no</text>
+<rect x="80" y="300" width="288" height="88" rx="8" fill="color-mix(in srgb,var(--good) 14%,transparent)" stroke="var(--good)" stroke-width="2"/><text x="96" y="326" font-weight="600" font-size="15">Accepted</text><text x="96" y="348">Success message visible</text><text x="96" y="370" fill="var(--muted)">Verify Coupon Applied Successfully</text>
+<rect x="392" y="300" width="288" height="88" rx="8" fill="color-mix(in srgb,var(--bad) 14%,transparent)" stroke="var(--bad)" stroke-width="2"/><text x="408" y="326" font-weight="600" font-size="15">Rejected</text><text x="408" y="348">"Invalid coupon code", 0 ILS</text><text x="408" y="370" fill="var(--muted)">Verify Coupon Rejection Message</text></g>
+</svg></div>
+</div>
+
+<div class="sec">
+<div>
+<h3>Setup (Linux)</h3>
+<p class="tldr">Run once, inside <code>functional_testing_lab/</code>.</p>
+<pre>python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+rfbrowser init
+robot --version</pre>
+<p style="margin-top:10px">In VS Code: install <strong>RobotCode</strong>, then pick the <code>venv</code> interpreter (Ctrl+Shift+P → Python: Select Interpreter).</p>
+</div>
+<div>
+<h3>Run tests</h3>
+<div class="scroll"><table>
+<tr><th>Goal</th><th>Command</th></tr>
+<tr><td>One file</td><td><code>robot -d results tests/my_first_test.robot</code></td></tr>
+<tr><td>By name</td><td><code>robot -d results -t "Test Name" tests/x.robot</code></td></tr>
+<tr><td>By tag</td><td><code>robot -d results -i Confirmation tests</code></td></tr>
+<tr><td>All</td><td><code>robot -d results tests</code></td></tr>
+<tr><td>See results</td><td><code>xdg-open results/log.html</code></td></tr>
+</table></div>
+</div>
+</div>
+
+<div class="sec one"><div>
+<h3>Checklist</h3>
+<div class="check" id="check">
+<label><input type="checkbox" id="c1"><span>Task 1: setup done, baseline smoke test passes</span></label>
+<label><input type="checkbox" id="c2"><span>Task 2: <code>my_first_test.robot</code>, 2 tests pass</span></label>
+<label><input type="checkbox" id="c3"><span>Task 3: 4 locators added</span></label>
+<label><input type="checkbox" id="c4"><span>Task 4: 3 coupon keywords work</span></label>
+<label><input type="checkbox" id="c5"><span>Task 5: <code>validation_tests.robot</code>, 3 seat tests</span></label>
+<label><input type="checkbox" id="c6"><span>Task 6: <code>data_driven_tests.robot</code>, 6 coupon rows</span></label>
+<label><input type="checkbox" id="c7"><span>Task 7: both defects in <code>BUG_REPORT.md</code>, with names and date</span></label>
+<label><input type="checkbox" id="c8"><span>No raw <code>id=</code> in test files</span></label>
+</div>
+</div></div>
+</div></section>
+
+<script>
+{
+  const boxes = document.querySelectorAll('#check input');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('lab5-check') || '{}'); } catch (e) {}
+  boxes.forEach(b => {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem('lab5-check', JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+}
+</script>
