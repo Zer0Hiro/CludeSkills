@@ -406,6 +406,7 @@ class Project:
         if snap:
             pts[0] = snap_to_border(pts[0], (fx, fy, int(frm.obj["width"]), int(frm.obj["height"])))
             pts[-1] = snap_to_border(pts[-1], (tx, ty, int(to.obj["width"]), int(to.obj["height"])))
+        pts = [(int(round(px)), int(round(py))) for px, py in pts]   # VP misreads "78.0"
         rel_pts = [(px - fx, py - fy) for px, py in pts[:-1]] + [(pts[-1][0] - tx, pts[-1][1] - ty)]
         o["_points"] = "".join(f"{a},{b};" for a, b in rel_pts)
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]

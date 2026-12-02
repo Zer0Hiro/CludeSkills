@@ -56,6 +56,7 @@ from vppformat import Bare, Obj, Ref, attrs_set  # noqa: E402
 
 CONTAINERS = ("Package", "System", "ActivitySwimlane2", "ActivitySwimlane2Compartment", "CombinedFragment",
               "InteractionOperand")
+SWIMLANE_PARTS = ("ActivitySwimlane2", "ActivitySwimlane2Compartment", "ActivityPartitionHeader")
 
 
 class Editor:
@@ -466,6 +467,7 @@ class Editor:
     def set_points(self, s, frm, to, pts, avoid=None, taken=None):
         fx, fy = self.p.abs_pos(frm)
         tx, ty = self.p.abs_pos(to)
+        pts = [(int(round(px)), int(round(py))) for px, py in pts]   # VP misreads "78.0"
         rel = [(px - fx, py - fy) for px, py in pts[:-1]] + [(pts[-1][0] - tx, pts[-1][1] - ty)]
         s.obj["_points"] = "".join(f"{a},{b};" for a, b in rel)
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
@@ -573,6 +575,8 @@ class Editor:
         for i, (sa, A) in enumerate(items):
             for sb, B in items[i + 1:]:
                 if sa in ancestors[sb] or sb in ancestors[sa]:
+                    continue
+                if A[1] in SWIMLANE_PARTS or B[1] in SWIMLANE_PARTS:  # the lane frame itself, not content
                     continue
                 ra, rb = A[2:6], B[2:6]
                 if not self.rects_overlap(ra, rb):
