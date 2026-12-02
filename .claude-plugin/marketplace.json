@@ -7,7 +7,7 @@
     {
       "name": "cludeskills",
       "source": "./",
-      "description": "tldr4me: turn an assignment, lab or task sheet into a short, visual two-part guide."
+      "description": "tldr4me: turn an assignment, lab or task sheet into a short, visual two-part guide. vpp: create and edit Visual Paradigm diagrams from PlantUML."
     }
   ],
   "description": "Zer0Hiro's Claude Code skills"
