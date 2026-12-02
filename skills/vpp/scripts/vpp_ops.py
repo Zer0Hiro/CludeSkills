@@ -1291,7 +1291,143 @@ def history(path):
 
 # ====================================================================== registry
 # name -> (handler(editor, args), read_only, minimum positional args)
+# ====================================================================== activity diagrams
+ACT_KIND = {"DecisionNode": "decision", "MergeNode": "merge", "ForkNode": "fork", "JoinNode": "join",
+            "InitialNode": "initial", "ActivityFinalNode": "final", "FlowFinalNode": "final"}
+SWIM = ("ActivitySwimlane2", "ActivitySwimlane2Compartment", "ActivityPartitionHeader")
+
+
+def reroute_activity(ed, d, quiet=False):
+    """Route every control flow again with the activity converter's router (down the page,
+    decisions leave from their side corners, loops go round the right)."""
+    import puml_activity as pa
+    shapes = ed.p.shapes_of(d.id)
+    nodes = {s.id: s for s in shapes if "_points" not in s.obj.fields
+             and s.row["SHAPE_TYPE"] not in SWIM and s.row["SHAPE_TYPE"] != "NOTE"}
+    boxes = {sid: ed.box(s) for sid, s in nodes.items()}
+    kinds = {sid: ACT_KIND.get(s.row["SHAPE_TYPE"], "action") for sid, s in nodes.items()}
+    rails, n = [], 0
+    avoid, taken = list(boxes.values()), []   # guard labels: off the nodes and off each other
+    for s in shapes:
+        if s.row["SHAPE_TYPE"] not in ("ControlFlow", "ActivityObjectFlow"):
+            continue
+        f, t = s.obj.get("_fromShape"), s.obj.get("_toShape")
+        if not (isinstance(f, Ref) and isinstance(t, Ref)) or f.last not in boxes or t.last not in boxes:
+            continue
+        f, t = f.last, t.last
+        pts = pa.route(boxes[f], boxes[t], kinds[f], kinds[t])
+        others = [b for k, b in boxes.items() if k not in (f, t)]
+        if pa.blocked(pts, others):
+            pts = pa.detour(boxes[f], boxes[t], kinds[f], pts, others)
+        if len(pts) == 4 and pts[1][0] == pts[2][0]:   # keep side-by-side vertical runs apart
+            x, lo, hi = pts[1][0], min(pts[1][1], pts[2][1]), max(pts[1][1], pts[2][1])
+            while any(abs(x - rx) < 30 and lo < rhi and hi > rlo for rx, rlo, rhi in rails):
+                x += 40   # room for a guard label between neighbouring runs
+            pts[1][0] = pts[2][0] = x
+            rails.append((x, lo, hi))
+        ed.set_points(s, nodes[f], nodes[t], [tuple(p) for p in pts], avoid, taken)
+        n += 1
+    for s in shapes:   # note anchors: straight to the nearest side
+        if s.row["SHAPE_TYPE"] == "Anchor":
+            f, t = s.obj["_fromShape"].last, s.obj["_toShape"].last
+            if f in ed.p.shapes and t in ed.p.shapes:
+                (ax, ay, aw, ah), (bx, by, bw, bh) = ed.box(ed.p.shapes[f]), ed.box(ed.p.shapes[t])
+                left = ax + aw / 2 < bx + bw / 2
+                ed.set_points(s, ed.p.shapes[f], ed.p.shapes[t],
+                              [(ax + aw if left else ax, ay + ah / 2), (bx if left else bx + bw, by + bh / 2)])
+    if not quiet:
+        print(f"re-routed {n} flow(s)")
+
+
+def cmd_fit_lanes(ed, a):
+    """fit-lanes [--gap PAD]: shrink every swimlane to its content (PAD px each side, default 30),
+    close the gaps between lanes and fit the height. Notes over a lane move with it."""
+    d = ed.diagram(a.diagram)
+    pad = int(a.gap) if a.gap is not None else 30
+    p = ed.p
+    shapes = p.shapes_of(d.id)
+    for sw in [s for s in shapes if s.row["SHAPE_TYPE"] == "ActivitySwimlane2"]:
+        comps = [p.shapes[i] for i in sw.obj.get("compartmentIds") or [] if i in p.shapes]
+        hdrs = [p.shapes[i] for i in sw.obj.get("verticalPartitionIds") or [] if i in p.shapes]
+        sx, sy = p.abs_pos(sw)
+        loose = [s for s in shapes if "_points" not in s.obj.fields and s.row["SHAPE_TYPE"] not in SWIM
+                 and s.row["PARENT_ID"] not in {c.id for c in comps}]
+        x, bottom = 0, 0
+        for hdr, comp in zip(hdrs, comps):
+            old = ed.box(comp)
+            kids = [k for k in shapes if k.row["PARENT_ID"] == comp.id and "_points" not in k.obj.fields]
+            for k in kids:   # a node drawn outside its own lane (PlantUML does that) goes back in
+                kx, kw = int(k.obj["x"]), int(k.obj["width"])
+                if kx < 0 or kx + kw > old[2]:
+                    k.obj["x"] = Bare(min(max(kx, 0), max(old[2] - kw, 0)))
+                    k.touch()
+            caption = 7 * len(ed.ename(hdr)) + 24
+            if kids:
+                lo = min(int(k.obj["x"]) for k in kids)
+                hi = max(int(k.obj["x"]) + int(k.obj["width"]) for k in kids)
+                shift = pad - lo
+                width = max(hi - lo + 2 * pad, caption)
+                shift += (width - (hi - lo + 2 * pad)) // 2
+                for k in kids:
+                    k.obj["x"] = Bare(int(k.obj["x"]) + shift)
+                    k.touch()
+                bottom = max(bottom, max(int(k.obj["y"]) + int(k.obj["height"]) for k in kids))
+            else:
+                shift, width = 0, max(caption, 160)
+            dx = (sx + x) - old[0] + shift   # how far this lane's content moved on the page
+            for s in loose:                  # notes etc. drawn over this lane follow it
+                bx, by, bw, bh = ed.box(s)
+                if old[0] <= bx + bw / 2 <= old[0] + old[2]:
+                    set_abs(ed, s, bx + dx, by)
+            for sh in (hdr, comp):
+                sh.obj["x"], sh.obj["width"] = Bare(x), Bare(width)
+                cap = sh.obj.get("_captionUIModel")
+                if isinstance(cap, list):
+                    attrs_set(cap, "width", Bare(width + 1))
+                sh.touch()
+            x += width
+        hh = int(hdrs[0].obj["height"]) if hdrs else 30
+        for comp in comps:
+            comp.obj["height"] = Bare(bottom + pad)
+            cap = comp.obj.get("_captionUIModel")
+            if isinstance(cap, list):
+                attrs_set(cap, "height", Bare(bottom + pad))
+            comp.touch()
+        sw.obj["width"], sw.obj["height"] = Bare(x), Bare(hh + bottom + pad)
+        cap = sw.obj.get("_captionUIModel")
+        if isinstance(cap, list):
+            attrs_set(cap, "width", Bare(x + 1))
+        sw.touch()
+        print(f"fitted {len(comps)} lane(s): {x} x {hh + bottom + pad}")
+    ed.reroute(d)
+
+
+def cmd_decision_text(ed, a):
+    """decision-text: put each decision's question inside its diamond (diamond grows to fit,
+    same centre), then re-route. Run fit-lanes after if lanes got tight."""
+    d = ed.diagram(a.diagram)
+    n = 0
+    for sh in ed.p.shapes_of(d.id):
+        m = ed.p.models.get(sh.row["MODEL_ELEMENT_ID"]) if sh.obj.type == "DecisionNode" else None
+        if not (m and m.obj.name):
+            continue
+        tw, th = int(len(m.obj.name) * 6.2) + 4, 15
+        w, h = max(60, int(tw * 1.45)), 44
+        cx, cy = center(ed, sh)
+        sh.obj["width"], sh.obj["height"] = Bare(w), Bare(h)
+        set_abs(ed, sh, cx - w / 2, cy - h / 2)
+        cap = sh.obj["_captionUIModel"]
+        for k, v in (("x", (w - tw) // 2), ("y", (h - th) // 2), ("width", tw), ("height", th)):
+            attrs_set(cap, k, Bare(int(v)))
+        sh.touch()
+        n += 1
+    print(f"{n} decision(s): text inside")
+    ed.reroute(d)
+
+
 COMMANDS = {
+    "decision-text": (cmd_decision_text, False, 0),
+    "fit-lanes": (cmd_fit_lanes, False, 0),
     "align": (cmd_align, False, 2),
     "distribute": (cmd_distribute, False, 3),
     "swap": (cmd_swap, False, 2),
@@ -1346,6 +1482,10 @@ diagrams
   copy-diagram NAME OTHER.vpp [--as NEW]                      into another project (fresh ids)
   export-puml [OUT.puml] [-d D]                               class / package / use case diagram -> PlantUML
   sync FILE.puml [-d D] [--dry-run] [--keep-removed]          apply puml changes, keep the layout
+
+activity diagrams
+  fit-lanes [--gap PAD]                                       shrink swimlanes to their content (move nodes first)
+  decision-text                                               question text inside the decision diamonds
 
 sequence diagrams
   insert-message AFTER FROM TO ["label"] [--return]           AFTER = message number or label (0 = first);

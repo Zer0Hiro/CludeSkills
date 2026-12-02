@@ -436,6 +436,9 @@ class Editor:
             elif self.deferred[d.id] is not None:
                 self.deferred[d.id].update(names)
             return
+        if d.row["DIAGRAM_TYPE"] == "ActivityDiagram":
+            import vpp_ops
+            return vpp_ops.reroute_activity(self, d, quiet)
         import puml_class
         shapes = self.p.shapes_of(d.id)
         boxes = {s.id: s for s in shapes if "_points" not in s.obj.fields}
@@ -826,7 +829,7 @@ def run_batch(ed, a, ap):
     All edits are applied in memory, lines are re-routed once at the end, then saved once."""
     src = sys.stdin.read() if not a.args or a.args[0] == "-" else open(a.args[0], encoding="utf-8").read()
     ed.deferred = {}
-    n = 0
+    n, last = 0, []
     for ln in src.splitlines():
         ln = ln.strip()
         if not ln or ln.startswith("#"):
@@ -837,10 +840,17 @@ def run_batch(ed, a, ap):
             b.diagram = a.diagram
         if b.command in ("batch", "render"):
             sys.exit(f"batch: {b.command!r} can't run inside a batch")
+        if b.command in ("route", "label-pos"):   # forced routes/labels: after the final re-route
+            last.append((ln, b))
+            continue
         print(f"> {ln}")
         run(ed, b)
         n += 1
     ed.flush()
+    for ln, b in last:
+        print(f"> {ln}")
+        run(ed, b)
+        n += 1
     print(f"batch: {n} command(s)")
 
 

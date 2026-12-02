@@ -461,7 +461,7 @@ class Builder:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("spec")
+    ap.add_argument("spec", help="a .spec.json, or a .puml (converted on the fly)")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--out", help="create a NEW project file")
     g.add_argument("--into", help="add the diagram to an EXISTING project (edited in place)")
@@ -470,8 +470,12 @@ def main():
     ap.add_argument("--replace", action="store_true", help="delete a diagram with the same name first")
     ap.add_argument("--backup", action="store_true", help="copy EXISTING.vpp to EXISTING.vpp.bak_skill first")
     a = ap.parse_args()
-    with open(a.spec, encoding="utf-8") as f:
-        spec = json.load(f)
+    if a.spec.lower().endswith((".puml", ".plantuml", ".pu", ".txt")):
+        import puml2spec
+        spec = puml2spec.convert(a.spec, a.name)
+    else:
+        with open(a.spec, encoding="utf-8") as f:
+            spec = json.load(f)
     name = a.name or spec["diagram"]["name"]
     if a.out:
         p = vpplib.Project.new(a.out, a.project_name or os.path.splitext(os.path.basename(a.out))[0])
