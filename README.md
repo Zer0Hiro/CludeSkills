@@ -53,3 +53,7 @@ Then type `/poteto-help` to get started.
 ```
 
 Restart Claude Code (or run `/reload-plugins`) if the new skills don't show up.
+
+## License
+
+MIT, see [LICENSE](LICENSE). pstack has its own MIT license in its repo.

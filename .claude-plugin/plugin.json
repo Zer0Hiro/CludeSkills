@@ -2,6 +2,10 @@
   "name": "cludeskills",
   "description": "Zer0Hiro's Claude Code skills: tldr4me turns an assignment or task into a short visual guide.",
   "version": "1.0.0",
-  "author": { "name": "Zer0Hiro", "url": "https://github.com/Zer0Hiro" },
-  "repository": "https://github.com/Zer0Hiro/CludeSkills"
+  "author": {
+    "name": "Zer0Hiro",
+    "url": "https://github.com/Zer0Hiro"
+  },
+  "repository": "https://github.com/Zer0Hiro/CludeSkills",
+  "license": "MIT"
 }
