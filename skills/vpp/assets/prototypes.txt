@@ -1,0 +1,2586 @@
+# Prototype definitions harvested from real Visual Paradigm projects.
+# One cleaned record per (kind, type); vpplib deep-copies them.
+
+#### DIAGRAM ActivityDiagram
+PROTO:"activity_resource_booking":ActivityDiagram {
+	paintConnectorThroughLabel=1;
+	_shapeGroups=NULL;
+	diagramBackground=(
+		255, 
+		255, 
+		255, 
+		255
+	);
+	connectorLabelOrientation=0;
+	showPackageNameStyle=0;
+	showPartitionHeader=0;
+	showDefaultPackage=F;
+	pointConnectorEndToCompartmentMember=T;
+	_scenarios=NULL;
+	objectNodeShowInStates=2;
+	autoFitShapesSize=F;
+	showDiagramFrame=T;
+	connectorStyle=1;
+	showActionCallBehaviorOption=1;
+	_globalPaletteOption=T;
+	connectionPointStyle=0;
+	gridWidth=10;
+	alignToGrid=F;
+	hiddenDiagramElementIds=NULL;
+	gridVisible=F;
+	objectNodeShowType=T;
+	connectorLineJumpsSize=0;
+	showStereotypes=T;
+	decisionMergeNodeConnectionPointStyle=1;
+	showActivityEdgeWeight=T;
+	shapePresentationOption=0;
+	connectorModelElementNameAlignment=4;
+	voiceIds=NULL;
+	controlFlowDisplayOption=0;
+	referenceMappingReferencedElementIds=NULL;
+	referenceMappingElementIds=NULL;
+	modelElementNameAlignment=4;
+	showActivityStateNodeCaption=524287;
+	connectorLineJumps=0;
+	gridHeight=10;
+	gridColor=(
+		192, 
+		192, 
+		192, 
+		255
+	);
+	showModelElementIdModelTypes=NULL;
+}
+
+#### DIAGRAM ClassDiagram
+PROTO:"class_ecb":ClassDiagram {
+	paintConnectorThroughLabel=1;
+	_shapeGroups=NULL;
+	showClassOwner=2;
+	diagramBackground=(
+		255, 
+		255, 
+		255, 
+		255
+	);
+	connectorLabelOrientation=0;
+	showEllipsisForUnshownClassMembers=2;
+	showPackageNameStyle=0;
+	showDefaultPackage=T;
+	pointConnectorEndToCompartmentMember=T;
+	showAttributeGetterSetter=F;
+	autoFitShapesSize=F;
+	connectorStyle=1;
+	generalizationSetNotation=2;
+	_globalPaletteOption=T;
+	showPackageOwner=2;
+	connectionPointStyle=0;
+	gridWidth=10;
+	alignToGrid=F;
+	suppressImplied1MultiplicityForAttributeAndAssociationEnd=F;
+	hiddenDiagramElementIds=NULL;
+	gridVisible=F;
+	zoomRatio=0.7;
+	connectorLineJumpsSize=0;
+	showStereotypes=T;
+	showClassEmptyCompartments=2;
+	shapePresentationOption=0;
+	connectorModelElementNameAlignment=4;
+	voiceIds=NULL;
+	showAssociationNavigationArrows=3;
+	referenceMappingReferencedElementIds=NULL;
+	referenceMappingElementIds=NULL;
+	modelElementNameAlignment=4;
+	showActivityStateNodeCaption=524287;
+	connectorLineJumps=0;
+	gridHeight=10;
+	gridColor=(
+		192, 
+		192, 
+		192, 
+		255
+	);
+	showModelElementIdModelTypes=NULL;
+}
+
+#### DIAGRAM InteractionDiagram
+PROTO:"demo.Arun(int)":InteractionDiagram {
+	paintConnectorThroughLabel=1;
+	_shapeGroups=NULL;
+	diagramBackground=(
+		255, 
+		255, 
+		255, 
+		255
+	);
+	connectorLabelOrientation=0;
+	showMessageStereotype=T;
+	showPackageNameStyle=0;
+	showDefaultPackage=F;
+	pointConnectorEndToCompartmentMember=T;
+	autoFitShapesSize=F;
+	showDiagramFrame=T;
+	connectorStyle=1;
+	showSequenceNumbers=T;
+	_interactionDiagramLayoutOptions=(
+		@absoluteLifelineSpacingDistance=80;, 
+		@absoluteMessageSpacingDistance=30;, 
+		@handleLabelsWhenLayout=T;, 
+		@lifelineSpacing=0;, 
+		@messageSpacing=0;, 
+		@realTimeLayout=F;
+	);
+	_globalPaletteOption=T;
+	connectionPointStyle=0;
+	gridWidth=10;
+	showActivations=T;
+	alignToGrid=F;
+	autoExtendActivations=T;
+	hiddenDiagramElementIds=NULL;
+	gridVisible=F;
+	creationTime=1796215360806;
+	showMessagesOperationSignature=T;
+	connectorLineJumpsSize=0;
+	showStereotypes=T;
+	shapePresentationOption=0;
+	connectorModelElementNameAlignment=4;
+	voiceIds=NULL;
+	displayLifeLinesAsRobustnessAnalysisIcon=0;
+	initializeDiagramForCreate=T;
+	referenceMappingReferencedElementIds=NULL;
+	_rootFrame=<YPLjbEWFYHSAAQR0>;
+	referenceMappingElementIds=NULL;
+	modelElementNameAlignment=4;
+	showActivityStateNodeCaption=524287;
+	connectorLineJumps=0;
+	gridHeight=10;
+	gridColor=(
+		192, 
+		192, 
+		192, 
+		255
+	);
+	showModelElementIdModelTypes=NULL;
+}
+
+#### DIAGRAM UseCaseDiagram
+PROTO:"CrisisSync Use Case Diagram":UseCaseDiagram {
+	paintConnectorThroughLabel=1;
+	_shapeGroups=NULL;
+	diagramBackground=(
+		255, 
+		255, 
+		255, 
+		255
+	);
+	connectorLabelOrientation=0;
+	showPackageNameStyle=0;
+	showDefaultPackage=F;
+	pointConnectorEndToCompartmentMember=T;
+	showUseCaseExtensionPoint=T;
+	autoFitShapesSize=F;
+	showDiagramFrame=T;
+	connectorStyle=1;
+	_globalPaletteOption=T;
+	connectionPointStyle=0;
+	gridWidth=10;
+	alignToGrid=F;
+	hiddenDiagramElementIds=NULL;
+	gridVisible=F;
+	creationTime=1794583458827;
+	zoomRatio=0.6;
+	connectorLineJumpsSize=0;
+	showStereotypes=T;
+	shapePresentationOption=0;
+	connectorModelElementNameAlignment=4;
+	voiceIds=NULL;
+	initializeDiagramForCreate=T;
+	referenceMappingReferencedElementIds=NULL;
+	referenceMappingElementIds=NULL;
+	modelElementNameAlignment=4;
+	showActivityStateNodeCaption=524287;
+	connectorLineJumps=0;
+	showUseCaseId=F;
+	gridHeight=10;
+	gridColor=(
+		192, 
+		192, 
+		192, 
+		255
+	);
+	showModelElementIdModelTypes=NULL;
+}
+
+#### MODEL ActionTypeCall
+PROTO:"Call":ActionTypeCall {
+	_modelEditable=T;
+}
+
+#### MODEL Activation
+PROTO:"Activation":Activation {
+	_modelEditable=T;
+}
+
+#### MODEL Activity
+PROTO:"Begin one SQL transaction; lock and verify all selected resources":Activity {
+	_modelEditable=T;
+	bodyFontSize=0;
+}
+
+#### MODEL ActivityAction
+PROTO:"Select task on live Event Status Screen, and initiate resource reservation":ActivityAction {
+	_modelEditable=T;
+}
+
+#### MODEL ActivityFinalNode
+PROTO:"":ActivityFinalNode {
+	_modelEditable=T;
+}
+
+#### MODEL ActivityObjectFlow
+PROTO:"yes":ActivityObjectFlow {
+	_modelEditable=T;
+}
+
+#### MODEL ActivityPartition
+PROTO:"Dispatcher":ActivityPartition {
+	_modelEditable=T;
+}
+
+#### MODEL ActivitySwimlane2
+PROTO:"Swimlane":ActivitySwimlane2 {
+	_modelEditable=T;
+}
+
+#### MODEL Actor
+PROTO:"Dispatcher":Actor {
+	_modelEditable=T;
+}
+
+#### MODEL Anchor
+PROTO:NULL:Anchor {
+	_modelEditable=T;
+}
+
+#### MODEL Association
+PROTO:"contains":Association {
+	_modelEditable=T;
+}
+
+#### MODEL AssociationEnd
+PROTO:NULL:AssociationEnd {
+	_modelEditable=T;
+	Direction=0;
+}
+
+#### MODEL Attribute
+PROTO:"b":Attribute {
+	_modelEditable=T;
+}
+
+#### MODEL Class
+PROTO:"A":Class {
+	_modelEditable=T;
+}
+
+#### MODEL CombinedFragment
+PROTO:"CombinedFragment":CombinedFragment {
+	_modelEditable=T;
+	interactionOperator=65;
+}
+
+#### MODEL ControlFlow
+PROTO:NULL:ControlFlow {
+	_modelEditable=T;
+}
+
+#### MODEL DecisionNode
+PROTO:"Authorized Dispatcher, AND task is Ready?":DecisionNode {
+	_modelEditable=T;
+}
+
+#### MODEL EnumerationLiteral
+PROTO:"SYSTEM_ADMINISTRATOR":EnumerationLiteral {
+	_modelEditable=T;
+}
+
+#### MODEL Extend
+PROTO:NULL:Extend {
+	_modelEditable=T;
+}
+
+#### MODEL ForkNode
+PROTO:"":ForkNode {
+	_modelEditable=T;
+}
+
+#### MODEL Frame
+PROTO:"demo.Arun(int)":Frame {
+	_modelEditable=T;
+}
+
+#### MODEL Generalization
+PROTO:NULL:Generalization {
+	_modelEditable=T;
+}
+
+#### MODEL Include
+PROTO:NULL:Include {
+	_modelEditable=T;
+}
+
+#### MODEL InitialNode
+PROTO:"":InitialNode {
+	_modelEditable=T;
+}
+
+#### MODEL InteractionConstraint
+PROTO:"InteractionConstraint":InteractionConstraint {
+	_modelEditable=T;
+}
+
+#### MODEL InteractionLifeLine
+PROTO:"":InteractionLifeLine {
+	_modelEditable=T;
+}
+
+#### MODEL InteractionOperand
+PROTO:"Operand":InteractionOperand {
+	_modelEditable=T;
+}
+
+#### MODEL JoinNode
+PROTO:"":JoinNode {
+	_modelEditable=T;
+}
+
+#### MODEL MergeNode
+PROTO:"MergeNode2":MergeNode {
+	_modelEditable=T;
+}
+
+#### MODEL Message
+PROTO:NULL:Message {
+	_modelEditable=T;
+}
+
+#### MODEL MessageEnd
+PROTO:NULL:MessageEnd {
+	Direction=0;
+	_modelEditable=T;
+}
+
+#### MODEL ModelRelationshipContainer
+PROTO:"Message":ModelRelationshipContainer {
+	_modelEditable=T;
+}
+
+#### MODEL NOTE
+PROTO:"":NOTE {
+	_modelEditable=T;
+}
+
+#### MODEL Operation
+PROTO:"run":Operation {
+	_modelEditable=T;
+}
+
+#### MODEL Package
+PROTO:"demo":Package {
+	_modelEditable=T;
+}
+
+#### MODEL Parameter
+PROTO:"n":Parameter {
+	_modelEditable=T;
+}
+
+#### MODEL Qualifier
+PROTO:"":Qualifier {
+	_modelEditable=T;
+}
+
+#### MODEL Realization
+PROTO:NULL:Realization {
+	_modelEditable=T;
+}
+
+#### MODEL Stereotype
+PROTO:"UseCase":Stereotype {
+	taggedValueDefinitions={au.m5EWGAqCINRAU:"":TaggedValueDefinitionContainer {
+		Child=(
+			{au.m5EWGAqCINRAV:"Level":TaggedValueDefinition {
+				_modelEditable=T;
+				enumerationValues=(
+					"Summary", 
+					"User", 
+					"Subfunction"
+				);
+				pmAuthor="Tomer";
+				lastModifiedTime=1795957323611;
+				pmCreateDateTime="1795957323607";
+				tagDefStereotype=<Ku.m5EWGAqCINRAT>;
+				_modelViews=NULL;
+				type=2;
+				pmLastModified="1795957333958";
+			}}, 
+			{6u.m5EWGAqCINRAW:"Complexity":TaggedValueDefinition {
+				_modelEditable=T;
+				enumerationValues=(
+					"Low", 
+					"Medium", 
+					"High"
+				);
+				pmAuthor="Tomer";
+				lastModifiedTime=1795957323611;
+				pmCreateDateTime="1795957323608";
+				tagDefStereotype=<Ku.m5EWGAqCINRAT>;
+				_modelViews=NULL;
+				type=2;
+				pmLastModified="1795957333958";
+			}}, 
+			{Gu.m5EWGAqCINRAX:"Use Case Status":TaggedValueDefinition {
+				_modelEditable=T;
+				enumerationValues=(
+					"Name Only", 
+					"Initial", 
+					"Base", 
+					"Complete", 
+					"Deferred"
+				);
+				pmAuthor="Tomer";
+				lastModifiedTime=1795957323611;
+				pmCreateDateTime="1795957323608";
+				tagDefStereotype=<Ku.m5EWGAqCINRAT>;
+				_modelViews=NULL;
+				type=2;
+				pmLastModified="1795957333958";
+			}}, 
+			{Gu.m5EWGAqCINRAY:"Implementation Status":TaggedValueDefinition {
+				_modelEditable=T;
+				enumerationValues=(
+					"Scheduled", 
+					"Started", 
+					"Partially Complete", 
+					"Complete", 
+					"Partially Deferred"
+				);
+				pmAuthor="Tomer";
+				lastModifiedTime=1795957323611;
+				pmCreateDateTime="1795957323609";
+				tagDefStereotype=<Ku.m5EWGAqCINRAT>;
+				_modelViews=NULL;
+				type=2;
+				pmLastModified="1795957333958";
+			}}, 
+			{mu.m5EWGAqCINRAZ:"Preconditions":TaggedValueDefinition {
+				tagDefStereotype=<Ku.m5EWGAqCINRAT>;
+				pmLastModified="1795957333958";
+				pmAuthor="Tomer";
+				type=4;
+				pmCreateDateTime="1795957323609";
+				_modelViews=NULL;
+				lastModifiedTime=1795957323611;
+				_modelEditable=T;
+			}}, 
+			{mu.m5EWGAqCINRAa:"Post-conditions":TaggedValueDefinition {
+				tagDefStereotype=<Ku.m5EWGAqCINRAT>;
+				pmLastModified="1795957333958";
+				pmAuthor="Tomer";
+				type=4;
+				pmCreateDateTime="1795957323610";
+				_modelViews=NULL;
+				lastModifiedTime=1795957323611;
+				_modelEditable=T;
+			}}, 
+			{Wu.m5EWGAqCINRAb:"Author":TaggedValueDefinition {
+				tagDefStereotype=<Ku.m5EWGAqCINRAT>;
+				pmLastModified="1795957333958";
+				pmAuthor="Tomer";
+				pmCreateDateTime="1795957323610";
+				_modelViews=NULL;
+				lastModifiedTime=1795957323611;
+				_modelEditable=T;
+			}}, 
+			{Wu.m5EWGAqCINRAc:"Assumptions":TaggedValueDefinition {
+				tagDefStereotype=<Ku.m5EWGAqCINRAT>;
+				pmLastModified="1795957333958";
+				pmAuthor="Tomer";
+				type=4;
+				pmCreateDateTime="1795957323610";
+				_modelViews=NULL;
+				lastModifiedTime=1795957323611;
+				_modelEditable=T;
+			}}
+		);
+		_modelViews=NULL;
+		lastModifiedTime=1795957323610;
+		_modelEditable=T;
+	}};
+	baseType="UseCase";
+	_modelEditable=T;
+}
+
+#### MODEL System
+PROTO:"CrisisSync":System {
+	_modelEditable=T;
+}
+
+#### MODEL UseCase
+PROTO:"Log In":UseCase {
+	_modelEditable=T;
+	stepContainers=(
+		{c0NXF4WAUbgIaQsh:"Scenario":StepContainer {
+			testingProcedureContainers=(
+				{C0NXF4WAUbgIaQsj:"Main":TestingProcedureContainer {
+					pmAuthor="zero";
+					pmCreateDateTime="1794909061840";
+					_modelViews=NULL;
+					lastModifiedTime=1794909076718;
+					_modelEditable=T;
+				}}
+			);
+			steps=(
+				{C0NXF4WAUbgIaQsi:"The user opens the CrisisSync client.":Step {
+					pmAuthor="zero";
+					pmCreateDateTime="1794909061840";
+					_modelViews=NULL;
+					testingProcedures=(
+						{HQbXF4WAUbgIaQso:"TestingProcedure":TestingProcedure {
+							pmAuthor="zero";
+							pmCreateDateTime="1794909102264";
+							_modelViews=NULL;
+							lastModifiedTime=1794909102265;
+							_modelEditable=T;
+						}}
+					);
+					lastModifiedTime=1794909102266;
+					_modelEditable=T;
+				}}, 
+				{hQbXF4WAUbgIaQsm:"The system displays the login screen.":Step {
+					pmAuthor="zero";
+					pmCreateDateTime="1794909102241";
+					_modelViews=NULL;
+					testingProcedures=(
+						{zknXF4WAUbgIaQsr:"TestingProcedure":TestingProcedure {
+							pmAuthor="zero";
+							pmCreateDateTime="1794909114995";
+							_modelViews=NULL;
+							lastModifiedTime=1794909114996;
+							_modelEditable=T;
+						}}
+					);
+					lastModifiedTime=1794909114996;
+					_modelEditable=T;
+				}}, 
+				{FknXF4WAUbgIaQsq:"The user enters a username and a password and submits them.":Step {
+					pmAuthor="zero";
+					pmCreateDateTime="1794909114984";
+					_modelViews=NULL;
+					testingProcedures=(
+						{penXF4WAUbgIaQsu:"TestingProcedure":TestingProcedure {
+							pmAuthor="zero";
+							pmCreateDateTime="1794909116325";
+							_modelViews=NULL;
+							lastModifiedTime=1794909116326;
+							_modelEditable=T;
+						}}
+					);
+					lastModifiedTime=1794909116326;
+					_modelEditable=T;
+				}}, 
+				{ienXF4WAUbgIaQst:"The system validates the credentials against the active accounts.":Step {
+					pmAuthor="zero";
+					extensionRefs=(
+						<VR3Bq4WGAqAC9w2c:.M8hq4WGAqAC9w2r$c0NXF4WAUbgIaQsh$ienXF4WAUbgIaQst$8hY3F4WAUbgIaQs0>
+					);
+					extensions=(
+						{8hY3F4WAUbgIaQs0:"The username or password is wrong: Reject Invalid Login (extension point: credential validation).":Extension {
+							pmAuthor="zero";
+							pmCreateDateTime="1794909169743";
+							_modelViews=NULL;
+							testingProcedures=(
+								{5OU3F4WAUbgIaQs1:"TestingProcedure":TestingProcedure {
+									pmAuthor="zero";
+									pmCreateDateTime="1794909185831";
+									_modelViews=NULL;
+									lastModifiedTime=1794909185832;
+									_modelEditable=T;
+								}}
+							);
+							lastModifiedTime=1794909185832;
+							_modelEditable=T;
+						}}
+					);
+					pmCreateDateTime="1794909116305";
+					_modelViews=NULL;
+					testingProcedures=(
+						{aLnXF4WAUbgIaQsx:"TestingProcedure":TestingProcedure {
+							pmAuthor="zero";
+							pmCreateDateTime="1794909117718";
+							_modelViews=NULL;
+							lastModifiedTime=1794909117718;
+							_modelEditable=T;
+						}}
+					);
+					lastModifiedTime=1794909169745;
+					_modelEditable=T;
+				}}, 
+				{ULnXF4WAUbgIaQsw:"The system identifies the user's role, opens a session and displays the role's main screen.":Step {
+					pmAuthor="zero";
+					pmCreateDateTime="1794909117706";
+					_modelViews=NULL;
+					testingProcedures=(
+						{qaXXF4WAUbgIaQsy:"TestingProcedure":TestingProcedure {
+							pmAuthor="zero";
+							pmCreateDateTime="1794909119893";
+							_modelViews=NULL;
+							lastModifiedTime=1794909119894;
+							_modelEditable=T;
+						}}
+					);
+					lastModifiedTime=1794909119894;
+					_modelEditable=T;
+				}}
+			);
+			pmAuthor="zero";
+			pmCreateDateTime="1794909061838";
+			_modelViews=NULL;
+			lastModifiedTime=1794909117707;
+			_modelEditable=T;
+		}}
+	);
+	primaryActors=(
+		<89Fhq4WGAqAC9w_1>
+	);
+}
+
+#### SHAPE Activation
+PROTO:"Activation":Activation {
+	parentConnectorHeaderLength=40;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=8;, 
+		@height=12;, 
+		@side=7;, 
+		@visible=F;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	modelElementNameAlignment=4;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentConnectorLineLength=10;
+}
+
+#### SHAPE Activity
+PROTO:"Begin one SQL transaction; lock and verify all selected resources":Activity {
+	parentConnectorHeaderLength=40;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=189;, 
+		@height=36;, 
+		@side=12;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	modelElementNameAlignment=0;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentConnectorLineLength=10;
+}
+
+#### SHAPE ActivityAction
+PROTO:"Receive automatic allocation failure alert, (task remains Ready)":ActivityAction {
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=182;, 
+		@height=40;, 
+		@side=6;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE ActivityFinalNode
+PROTO:"":ActivityFinalNode {
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			0, 
+			0, 
+			0, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	connectionPointType=1;
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=0;, 
+		@height=0;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE ActivityObjectFlow
+PROTO:"yes":ActivityObjectFlow {
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	toPinType=1;
+	useToShapeCenter=T;
+	_captionUIModel=(
+		@x=-50;, 
+		@y=-30;, 
+		@width=40;, 
+		@height=20;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	fromPinType=1;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	useFromShapeCenter=T;
+}
+
+#### SHAPE ActivityPartitionHeader
+PROTO:"Dispatcher":ActivityPartitionHeader {
+	parentConnectorHeaderLength=40;
+	horizontal=F;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=100;, 
+		@type=1;, 
+		@color1=(
+			255, 
+			255, 
+			255, 
+			0
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=483;, 
+		@height=15;, 
+		@side=8;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=2.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentConnectorLineLength=10;
+}
+
+#### SHAPE ActivitySwimlane2
+PROTO:"Swimlane":ActivitySwimlane2 {
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=100;, 
+		@type=1;, 
+		@color1=(
+			255, 
+			255, 
+			255, 
+			0
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=2439;, 
+		@height=3227;, 
+		@side=7;, 
+		@visible=F;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=2.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE ActivitySwimlane2Compartment
+PROTO:NULL:ActivitySwimlane2Compartment {
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	parentConnectorHeaderLength=40;
+	parentConnectorLineLength=10;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=100;, 
+		@type=1;, 
+		@color1=(
+			255, 
+			255, 
+			255, 
+			0
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=399;, 
+		@height=3210;, 
+		@side=6;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=2.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE Actor
+PROTO:"Dispatcher":Actor {
+	parentConnectorHeaderLength=40;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	creatorDiagramType="UseCaseDiagram";
+	_captionUIModel=(
+		@x=-21;, 
+		@y=60;, 
+		@width=73;, 
+		@height=13;, 
+		@side=4;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentConnectorLineLength=10;
+}
+
+#### SHAPE Anchor
+PROTO:NULL:Anchor {
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	fromPinType=1;
+	toPinType=1;
+	useToShapeCenter=T;
+	creatorDiagramType="ClassDiagram";
+	useFromShapeCenter=T;
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	_captionUIModel=(
+		@x=2;, 
+		@y=-199;, 
+		@width=20;, 
+		@height=0;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE Association
+PROTO:"contains":Association {
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	fromPinType=1;
+	multiplicityBRectangle=(
+		-38, 
+		-12, 
+		40, 
+		40
+	);
+	showUniqueMultiplicityConstraint=T;
+	showStereotypes=T;
+	hasMultiplicityAShape=T;
+	toPinType=1;
+	showToRoleName=T;
+	showFromRoleVisibility=T;
+	hasMultiplicityBShape=T;
+	showOrderedMultiplicityConstraint=T;
+	showToRoleVisibility=T;
+	showToMultiplicity=T;
+	showFromRoleName=T;
+	0SwDr=F;
+	multiplicityARectangle=(
+		-6, 
+		-28, 
+		40, 
+		40
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	_captionUIModel=(
+		@x=-2;, 
+		@y=-17;, 
+		@width=61;, 
+		@height=15;, 
+		@side=12;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	showFromMultiplicity=T;
+	showMultiplicityConstraints=F;
+}
+
+#### SHAPE Class
+PROTO:"ReportDAO":Class {
+	showOperationType=1;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	showAttributeType=1;
+	displayAsRobustnessAnalysisIcon=F;
+	showReceptionType=1;
+	showEnumerationLiteralType=1;
+	showParameterNameInOperationSignature=T;
+	lShCmMl=F;
+	overrideAppearanceWithStereotypeIcon=T;
+	mSwTpPts=T;
+	wpMbs=F;
+	showStereotypeIconName=1;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			255, 
+			255, 
+			255, 
+			255
+		);
+	);
+	showOperationSignature=T;
+	kSwCsMbSt=T;
+	visibilityStyle=1;
+	showInitialAttributeValue=T;
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=374;, 
+		@height=38;, 
+		@side=12;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	interfaceBall=F;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE CombinedFragment
+PROTO:"CombinedFragment2":CombinedFragment {
+	parentConnectorHeaderLength=40;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=100;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			0
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=0;, 
+		@height=0;, 
+		@side=12;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	modelElementNameAlignment=4;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentConnectorLineLength=10;
+}
+
+#### SHAPE ControlFlow
+PROTO:NULL:ControlFlow {
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	toPinType=1;
+	_captionUIModel=(
+		@x=50;, 
+		@y=33;, 
+		@width=20;, 
+		@height=0;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	fromPinType=1;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	_durationConstraintUIInfo=NULL;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE DecisionNode
+PROTO:"Available resource found, for every package item?":DecisionNode {
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	connectionPointType=1;
+	_captionUIModel=(
+		@x=-123;, 
+		@y=-42;, 
+		@width=266;, 
+		@height=10;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE Extend
+PROTO:NULL:Extend {
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectorStyle=0;
+	fromPinType=1;
+	toPinType=1;
+	useToShapeCenter=T;
+	useFromShapeCenter=T;
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	_captionUIModel=(
+		@x=27;, 
+		@y=6;, 
+		@width=80;, 
+		@height=13;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE ForkNode
+PROTO:"":ForkNode {
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	orientation=1;
+	creatorDiagramType="ActivityDiagram";
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	parentConnectorHeaderLength=40;
+	connectionPointType=0;
+	parentConnectorLineLength=10;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			0, 
+			0, 
+			0, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	_captionUIModel=(
+		@x=106;, 
+		@y=14;, 
+		@width=20;, 
+		@height=0;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE Generalization
+PROTO:NULL:Generalization {
+	background=(
+		255, 
+		255, 
+		255, 
+		255
+	);
+	toPinType=1;
+	_captionUIModel=(
+		@x=-22;, 
+		@y=88;, 
+		@width=20;, 
+		@height=0;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	fromPinType=1;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE Include
+PROTO:NULL:Include {
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectorStyle=0;
+	fromPinType=1;
+	toPinType=1;
+	useToShapeCenter=T;
+	useFromShapeCenter=T;
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	_captionUIModel=(
+		@x=202;, 
+		@y=-20;, 
+		@width=82;, 
+		@height=13;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE InitialNode
+PROTO:"":InitialNode {
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			0, 
+			0, 
+			0, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	connectionPointType=1;
+	_captionUIModel=(
+		@x=-9;, 
+		@y=0;, 
+		@width=0;, 
+		@height=0;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE InteractionLifeLine
+PROTO:"c":InteractionLifeLine {
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=70;, 
+		@height=15;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	modelElementNameAlignment=1;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentFrame=<YPLjbEWFYHSAAQR0>;
+}
+
+#### SHAPE InteractionOperand
+PROTO:"Operand":InteractionOperand {
+	parentConnectorHeaderLength=40;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=0;, 
+		@height=0;, 
+		@side=7;, 
+		@visible=F;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	modelElementNameAlignment=4;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentConnectorLineLength=10;
+}
+
+#### SHAPE JoinNode
+PROTO:"":JoinNode {
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	creatorDiagramType="ActivityDiagram";
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	parentConnectorHeaderLength=40;
+	connectionPointType=0;
+	parentConnectorLineLength=10;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			0, 
+			0, 
+			0, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	_captionUIModel=(
+		@x=77;, 
+		@y=12;, 
+		@width=20;, 
+		@height=0;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE LostFoundMessageEnd
+PROTO:NULL:LostFoundMessageEnd {
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			0, 
+			0, 
+			0, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	connectionPointType=1;
+	_captionUIModel=(
+		@x=20;, 
+		@y=730;, 
+		@width=15;, 
+		@height=20;, 
+		@side=7;, 
+		@visible=F;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	modelElementNameAlignment=4;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE MergeNode
+PROTO:"MergeNode2":MergeNode {
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	connectionPointType=1;
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=0;, 
+		@height=0;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE Message
+PROTO:NULL:Message {
+	requestRebuild=T;
+	background=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	toPinType=1;
+	_captionUIModel=(
+		@x=2;, 
+		@y=-20;, 
+		@width=112;, 
+		@height=15;, 
+		@side=1;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	modelElementNameAlignment=4;
+	fromPinType=1;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE NOTE
+PROTO:"":NOTE {
+	parentConnectorHeaderLength=40;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			255, 
+			255, 
+			230, 
+			255
+		);
+	);
+	background=(
+		255, 
+		255, 
+		230, 
+		255
+	);
+	creatorDiagramType="ClassDiagram";
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=425;, 
+		@height=0;, 
+		@side=12;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=12;, 
+		@style=0;
+	);
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	showStereotypeIconName=1;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentConnectorLineLength=10;
+}
+
+#### SHAPE Package
+PROTO:"server.dao":Package {
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			122, 
+			207, 
+			245, 
+			255
+		);
+	);
+	background=(
+		122, 
+		207, 
+		245, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=20;, 
+		@width=1420;, 
+		@height=785;, 
+		@side=12;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	modelElementNameAlignment=1;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	overrideAppearanceWithStereotypeIcon=T;
+	showStereotypeIconName=1;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE System
+PROTO:"CrisisSync":System {
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	modelElementNameAlignment=1;
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	parentConnectorHeaderLength=40;
+	parentConnectorLineLength=10;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			255, 
+			255, 
+			255, 
+			255
+		);
+	);
+	background=(
+		255, 
+		255, 
+		255, 
+		255
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=1797;, 
+		@height=1275;, 
+		@side=6;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+}
+
+#### SHAPE TextBox
+PROTO:NULL:TextBox {
+	parentConnectorHeaderLength=40;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			192, 
+			255, 
+			255, 
+			255
+		);
+	);
+	background=(
+		192, 
+		255, 
+		255, 
+		255
+	);
+	_captionUIModel=(
+		@x=351;, 
+		@y=1346;, 
+		@width=100;, 
+		@height=60;, 
+		@side=7;, 
+		@visible=F;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=12;, 
+		@style=0;
+	);
+	plainText="Administration & reports";
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=0.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentConnectorLineLength=10;
+}
+
+#### SHAPE UseCase
+PROTO:"Log In":UseCase {
+	parentConnectorHeaderLength=40;
+	_fillColor=(
+		@gradientStyle=1;, 
+		@transparency=0;, 
+		@type=1;, 
+		@color1=(
+			224, 
+			224, 
+			224, 
+			255
+		);
+	);
+	background=(
+		224, 
+		224, 
+		224, 
+		255
+	);
+	_captionUIModel=(
+		@x=0;, 
+		@y=0;, 
+		@width=182;, 
+		@height=15;, 
+		@side=6;, 
+		@visible=T;, 
+		@internalWidth=-2147483648;, 
+		@internalHeight=-2147483648;
+	);
+	_elementFont=(
+		@name="Dialog";, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@size=11;, 
+		@style=0;
+	);
+	showExtensionPoint=T;
+	foreground=(
+		0, 
+		0, 
+		0, 
+		255
+	);
+	connectToPoint=T;
+	overrideAppearanceWithStereotypeIcon=T;
+	_lineModel=(
+		@cap=0;, 
+		@transparency=0;, 
+		@weight=1.0;, 
+		@color=(
+			0, 
+			0, 
+			0, 
+			255
+		);, 
+		@hasStroke=T;
+	);
+	parentConnectorLineLength=10;
+}
