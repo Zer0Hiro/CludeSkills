@@ -4,7 +4,7 @@ Skills for [Claude Code](https://claude.com/claude-code).
 
 | Skill | What it does |
 |---|---|
-| **tldr4me** (this repo) | Turns an assignment, lab, task sheet or project files into a short, visual guide published as an HTML artifact. Part 1 "Understand it" explains the topic; Part 2 "Do it" lists the tasks, setup and a checklist. |
+| **tldr4me** | Turns an assignment, lab, task sheet or project files into a short, visual guide published as an HTML artifact. Part 1 "Understand it" explains the topic; Part 2 "Do it" lists the tasks, setup and a checklist. |
 | **pstack** ([upstream](https://github.com/michael-denyer/pstack-claude)) | Workflow skills, agents and principles for higher-quality agent coding (`/poteto-mode`, `/tdd`, `/architect`, `/interrogate`, reviews and more). By Lauren Tan (poteto), Claude Code port by Michael Denyer. MIT. |
 
 ## Install tldr4me
