@@ -14,10 +14,10 @@ Inside Claude Code:
 
 ```
 /plugin marketplace add Zer0Hiro/CludeSkills
-/plugin install cludeskills@cludeskills
+/plugin install slopa@cludeskills
 ```
 
-Use it with `/cludeskills:tldr4me`, or just ask "explain this task to me" / "make me a guide for this lab".
+Use it with `/slopa:tldr4me`, or just ask "explain this task to me" / "make me a guide for this lab".
 
 **Option B: as a plain skill**
 
@@ -33,7 +33,7 @@ tldr4me publishes its guide with Claude's artifacts tool, so that tool must be a
 
 ## Install vpp
 
-**Option A: as a plugin.** Install the cludeskills plugin as shown for tldr4me above. Then use `/cludeskills:vpp`, or just ask "turn this puml into a VP diagram".
+**Option A: as a plugin.** Install the slopa plugin as shown for tldr4me above. Then use `/slopa:vpp`, or just ask "turn this puml into a VP diagram".
 
 **Option B: as a plain skill**
 
@@ -62,7 +62,7 @@ Then type `/poteto-help` to get started.
 
 ```
 /plugin marketplace add Zer0Hiro/CludeSkills
-/plugin install cludeskills@cludeskills
+/plugin install slopa@cludeskills
 /plugin marketplace add michael-denyer/pstack-claude
 /plugin install pstack@pstack-claude
 ```
